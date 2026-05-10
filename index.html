@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Maison AG - 2026</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;600&family=Caveat:wght@400;500;600;700&family=Kalam:wght@300;400;700&family=Shadows+Into+Light&family=Indie+Flower&family=Permanent+Marker&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#cda85f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon-512.png">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <!-- PWA INSTALLATION OVERLAY -->
+    <div id="pwa-install-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 99999999; background: #1a1a1a; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #cda85f; padding: 30px;">
+        <div style="margin-bottom: 30px;">
+            <img src="icon-512.png" alt="App Icon" style="width: 120px; height: 120px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 2px solid #cda85f;">
+        </div>
+        <h1 style="font-family: 'Cinzel', serif; font-size: 24px; letter-spacing: 2px; margin-bottom: 15px;">MAISON AG</h1>
+        <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #b0a896; margin-bottom: 40px; max-width: 300px; line-height: 1.6;">
+            Pour accéder à votre agenda et sauvegarder vos données de manière sécurisée, vous devez installer l'application sur votre écran d'accueil.
+        </p>
+        
+        <!-- Action for Android/Chrome -->
+        <button id="pwa-install-btn" style="display: none; background: linear-gradient(135deg, #cda85f 0%, #8c7e63 100%); color: white; border: none; padding: 15px 40px; font-family: 'Cinzel', serif; font-weight: 700; font-size: 16px; border-radius: 50px; cursor: pointer; letter-spacing: 2px; box-shadow: 0 5px 20px rgba(205, 168, 95, 0.4); margin-bottom: 20px;">INSTALLER L'APP</button>
+        
+        <!-- Action for iOS/Safari (Manual instructions) -->
+        <div id="pwa-ios-instructions" style="display: none; flex-direction: column; align-items: center; gap: 15px;">
+            <div style="display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; border: 1px solid rgba(205,168,95,0.3);">
+                <div style="font-size: 13px; color: #e0e0e0; text-align: left;">
+                    1. Appuyez sur le bouton de partage <i data-lucide="share" style="width: 16px; height: 16px; display: inline-block; vertical-align: middle;"></i> en bas de votre écran.<br>
+                    2. Sélectionnez <b>"Sur l'écran d'accueil"</b> <i data-lucide="plus-square" style="width: 16px; height: 16px; display: inline-block; vertical-align: middle;"></i>.
+                </div>
+            </div>
+        </div>
+
+        <button id="pwa-ignore-btn" style="margin-top: 50px; background: transparent; border: none; color: #555; text-decoration: underline; font-size: 11px; cursor: pointer;">Continuer dans le navigateur (non recommandé)</button>
+    </div>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <div class="sidebar-nav">
+        <div class="nav-row">
+            <div class="nav-item" data-page="1" data-key="z">
+                <div class="nav-icon"><i data-lucide="book-open"></i></div>
+                <span>Accueil</span>
+            </div>
+            <div class="nav-key">Z</div>
+        </div>
+        <div class="nav-row">
+            <div class="nav-item" data-page="7" data-key="e">
+                <div class="nav-icon"><i data-lucide="list"></i></div>
+                <span>Sommaire</span>
+            </div>
+            <div class="nav-key">E</div>
+        </div>
+        <div class="nav-row">
+            <div class="nav-item" data-page="9" data-key="r">
+                <div class="nav-icon"><i data-lucide="calendar"></i></div>
+                <span>Agenda</span>
+            </div>
+            <div class="nav-key">R</div>
+        </div>
+        <div class="nav-row">
+            <div class="nav-item" data-page="211" data-key="t">
+                <div class="nav-icon"><i data-lucide="brain"></i></div>
+                <span>Le Système</span>
+            </div>
+            <div class="nav-key">T</div>
+        </div>
+        <div class="nav-row">
+            <div class="nav-item" data-page="261" data-key="y">
+                <div class="nav-icon"><i data-lucide="target"></i></div>
+                <span>Plans de Const.</span>
+            </div>
+            <div class="nav-key">Y</div>
+        </div>
+        <div class="nav-row">
+            <div class="nav-item" data-page="311" data-key="u">
+                <div class="nav-icon"><i data-lucide="edit-3"></i></div>
+                <span>Notes</span>
+            </div>
+            <div class="nav-key">U</div>
+        </div>
+        <div class="nav-row">
+            <div class="nav-item" data-page="315" data-key="i">
+                <div class="nav-icon"><i data-lucide="users"></i></div>
+                <span>Contacts</span>
+            </div>
+            <div class="nav-key">I</div>
+        </div>
+        <div class="nav-row">
+            <div class="nav-item" data-page="319" data-key="o">
+                <div class="nav-icon"><i data-lucide="file-text"></i></div>
+                <span>Brouillon</span>
+            </div>
+            <div class="nav-key">O</div>
+        </div>
+
+        <div style="height: 1px; background: rgba(205, 168, 95, 0.3); margin: 5px 0;"></div>
+
+        <div class="nav-row">
+            <div class="nav-item" id="btn-2d-mode" data-key="p">
+                <div class="nav-icon"><i data-lucide="monitor"></i></div>
+                <span>Mode 2D</span>
+            </div>
+            <div class="nav-key">P</div>
+        </div>
+    </div>
+
+    <div class="scene">
+        <div class="book-wrapper">
+            <div class="book" id="book">
+                <div class="back-cover-fixed"></div>
+                <!-- Leaves will be dynamically inserted here -->
+            </div>
+        </div>
+
+        <div class="controls-wrapper">
+            <div class="controls">
+                <button id="prev-btn" class="nav-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                </button>
+                <button id="next-btn" class="nav-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+            <div class="page-indicator" id="page-indicator">COUVERTURE</div>
+            <div style="display: flex; align-items: center; gap: 10px; margin-top: 5px;">
+                <span style="font-family: 'Cinzel', serif; font-size: 10px; color: #8c7e63; letter-spacing: 1px;">ALLER
+                    À LA PAGE :</span>
+                <input type="number" id="page-input" min="1" max="622"
+                    style="width: 50px; background: transparent; border: 1px solid #cda85f; color: #cda85f; text-align: center; font-family: 'Inter', sans-serif; font-size: 12px; padding: 4px; border-radius: 4px; outline: none;">
+            </div>
+        </div>
+    </div>
+
+    <!-- FONT SELECTOR -->
+    <div class="font-selector">
+        <div class="font-selector-toggle" id="font-selector-toggle" title="Réglages">
+            <i data-lucide="settings"></i>
+        </div>
+    </div>
+    <!-- Settings menu (PC) -->
+    <div class="font-selector-menu" id="font-selector-menu" style="padding: 15px; width: 220px;">
+        <div
+            style="font-family: 'Cinzel', serif; font-size: 11px; font-weight: 700; color: #8c7e63; letter-spacing: 1px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
+            <i data-lucide="pen-tool" style="width:14px;height:14px;"></i> STYLE D'ÉCRITURE
+        </div>
+        <div class="font-option active" data-font="'Caveat', cursive"
+            style="font-family: 'Caveat', cursive; font-size: 20px;">Stylo Classique</div>
+        <div class="font-option" data-font="'Indie Flower', cursive"
+            style="font-family: 'Indie Flower', cursive; font-size: 16px;">Stylo Bille</div>
+        <div class="font-option" data-font="'Shadows Into Light', cursive"
+            style="font-family: 'Shadows Into Light', cursive; font-size: 18px;">Plume Fine</div>
+        <div class="font-option" data-font="'Kalam', cursive" style="font-family: 'Kalam', cursive; font-size: 16px;">
+            Écriture Douce</div>
+        <div class="font-option" data-font="'Permanent Marker', cursive"
+            style="font-family: 'Permanent Marker', cursive; font-size: 12px;">Gros Marqueur</div>
+
+        <div style="height: 1px; background: #ebe7dd; margin: 15px 0;"></div>
+
+        <div
+            style="font-family: 'Cinzel', serif; font-size: 11px; font-weight: 700; color: #8c7e63; letter-spacing: 1px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
+            <i data-lucide="lock" style="width:14px;height:14px;"></i> VERROUILLER L'AGENDA
+        </div>
+        <div id="pc-password-section" style="display: flex; flex-direction: column; gap: 5px;">
+            <input type="password" id="pc-password-old" class="custom-input agenda-password-input" data-no-save="true"
+                placeholder="Ancien mot de passe..."
+                style="width: 100%; border: 1px solid #ebe7dd; border-radius: 4px; padding: 6px 8px; font-size: 12px; font-family: 'Inter', sans-serif; display: none;">
+            <input type="password" id="pc-password-new" class="custom-input agenda-password-input" data-no-save="true"
+                placeholder="Nouveau mot de passe..."
+                style="width: 100%; border: 1px solid #ebe7dd; border-radius: 4px; padding: 6px 8px; font-size: 12px; font-family: 'Inter', sans-serif;">
+            <button id="pc-password-save"
+                style="width: 100%; background: #cda85f; color: white; border: none; padding: 6px; border-radius: 4px; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: bold; cursor: pointer;">ENREGISTRER</button>
+            <div id="pc-password-msg"
+                style="font-size: 10px; color: #4CAF50; margin-top: 2px; font-style: italic; display: none;">Mot de
+                passe enregistré !</div>
+            <div style="font-size: 10px; color: #b0a896; margin-top: 2px; font-style: italic;">Laissez vide pour
+                supprimer.</div>
+        </div>
+        <div style="height: 1px; background: #ebe7dd; margin: 15px 0;"></div>
+        <div
+            style="font-family: 'Cinzel', serif; font-size: 11px; font-weight: 700; color: #8c7e63; letter-spacing: 1px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
+            <i data-lucide="bell" style="width:14px;height:14px;"></i> RAPPEL GRATITUDE
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+            <label
+                style="font-family: 'Inter', sans-serif; font-size: 11px; color: #4a4a4a; display: flex; align-items: center; gap: 6px;">
+                <input type="checkbox" id="pc-notif-enable" class="custom-checkbox"> Activer le rappel
+            </label>
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-family: 'Inter', sans-serif; font-size: 11px; color: #4a4a4a;">Heure :</span>
+                <input type="time" id="pc-notif-time" value="20:00" class="custom-input"
+                    style="border: 1px solid #ebe7dd; border-radius: 4px; padding: 4px; font-size: 11px; outline: none; flex: 1;">
+            </div>
+            <div style="font-size: 9px; color: #b0a896; font-style: italic; line-height: 1.3;">Vous recevrez une
+                notification si une date a été enregistrée aujourd'hui.</div>
+        </div>
+    </div>
+
+    <!-- Templates for leaves -->
+    <template id="leaf-template">
+        <div class="leaf">
+            <div class="page front"></div>
+            <div class="page back"></div>
+        </div>
+    </template>
+    <!-- MOBILE VIEW (hidden on desktop, shown on mobile) -->
+    <div class="mobile-view" id="mobile-view">
+        <div class="mobile-page-container" id="mobile-page-container">
+            <div class="mobile-page-content" id="mobile-page-content">
+                <!-- Content injected by JS -->
+            </div>
+        </div>
+        <!-- Mobile Bottom Bar -->
+        <div class="mobile-bottom-bar">
+            <!-- Navigation row -->
+            <div class="mobile-nav-row">
+                <button class="nav-btn" id="mobile-prev">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width:18px;height:18px;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                </button>
+                <div class="mobile-page-indicator" id="mobile-page-indicator">COUVERTURE</div>
+                <button class="nav-btn" id="mobile-next">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        style="width:18px;height:18px;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+            <!-- Category shortcuts row -->
+            <div class="mobile-categories">
+                <button class="mobile-cat-btn" data-mobile-page="1">
+                    <i data-lucide="home"></i>
+                    <span>Accueil</span>
+                </button>
+                <button class="mobile-cat-btn" data-mobile-page="7">
+                    <i data-lucide="layout-grid"></i>
+                    <span>Sommaire</span>
+                </button>
+                <button class="mobile-cat-btn" id="mobile-settings-toggle">
+                    <i data-lucide="settings"></i>
+                    <span>Réglages</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBILE NOTES OVERLAY -->
+    <div class="mobile-notes-overlay" id="mobile-notes-overlay">
+        <div class="mobile-notes-panel">
+            <div class="mobile-notes-header">
+                <span id="mobile-notes-title">NOTES — PAGE 000</span>
+                <button class="mobile-notes-close" id="mobile-notes-close">✕</button>
+            </div>
+            <textarea class="mobile-notes-textarea custom-input" id="mobile-notes-textarea"
+                placeholder="Écrivez vos notes pour cette journée..."></textarea>
+        </div>
+    </div>
+
+    <!-- MOBILE ACTION PLAN OVERLAY -->
+    <div class="mobile-notes-overlay" id="mobile-plan-overlay">
+        <div class="mobile-notes-panel" style="max-height: 95vh;">
+            <div class="mobile-notes-header" style="background: linear-gradient(135deg, #1a1a1a 0%, #2a2520 100%);">
+                <span id="mobile-plan-title">⚡ PLAN D'ACTION — PAGE 000</span>
+                <button class="mobile-notes-close" id="mobile-plan-close">✕</button>
+            </div>
+            <div class="mobile-plan-body" id="mobile-plan-body"
+                style="flex: 1; overflow-y: auto; padding: 20px; background: #f4f1ea;">
+                <!-- Projet Name -->
+                <div style="margin-bottom: 15px;">
+                    <div
+                        style="font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700; color: #8c7e63; letter-spacing: 1px; margin-bottom: 8px; border-bottom: 1px solid #ebe7dd; padding-bottom: 5px;">
+                        🎯 NOM DU PROJET</div>
+                    <input type="text" class="custom-input mobile-plan-input" data-field="project"
+                        placeholder="Ex: Lancer ma boutique en ligne..."
+                        style="width: 100%; border: none; border-bottom: 1px dashed #ebe7dd; padding: 4px 0; font-size: 14px; font-weight: 600;">
+                </div>
+                <!-- Objectif -->
+                <div style="margin-bottom: 15px;">
+                    <div
+                        style="font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700; color: #8c7e63; letter-spacing: 1px; margin-bottom: 8px; border-bottom: 1px solid #ebe7dd; padding-bottom: 5px;">
+                        📋 OBJECTIF FINAL</div>
+                    <textarea class="custom-input mobile-plan-input" data-field="objective"
+                        placeholder="Que voulez-vous accomplir ? Soyez précis..."
+                        style="width: 100%; min-height: 60px; border: none; border-bottom: 1px dashed #ebe7dd; padding: 4px 0; resize: vertical; background: transparent;"></textarea>
+                </div>
+                <!-- Étapes -->
+                <div style="margin-bottom: 15px;">
+                    <div
+                        style="font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700; color: #8c7e63; letter-spacing: 1px; margin-bottom: 8px; border-bottom: 1px solid #ebe7dd; padding-bottom: 5px;">
+                        🔨 ÉTAPES D'ACTION</div>
+                    <div class="mobile-plan-steps" id="mobile-plan-steps">
+                        <!-- Steps injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Ressources -->
+                <div style="margin-bottom: 15px;">
+                    <div
+                        style="font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700; color: #8c7e63; letter-spacing: 1px; margin-bottom: 8px; border-bottom: 1px solid #ebe7dd; padding-bottom: 5px;">
+                        💡 IDÉES & RESSOURCES</div>
+                    <textarea class="custom-input mobile-plan-input" data-field="resources"
+                        placeholder="Outils, contacts, liens, idées..."
+                        style="width: 100%; min-height: 80px; border: none; border-bottom: 1px dashed #ebe7dd; padding: 4px 0; resize: vertical; background: transparent;"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBILE GRATITUDE OVERLAY -->
+    <div class="mobile-notes-overlay" id="mobile-gratitude-overlay">
+        <div class="mobile-notes-panel" style="max-height: 90vh;">
+            <div class="mobile-notes-header"
+                style="background: linear-gradient(135deg, #2a2520 0%, #1a1a1a 100%); border-bottom: 2px solid #cda85f; flex-direction: column; align-items: flex-start; gap: 4px; padding: 15px 20px;">
+                <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                    <span id="mobile-gratitude-title"
+                        style="color: #cda85f; font-family: 'Cinzel', serif; font-size: 14px;">GRATITUDE & LEÇONS — PAGE
+                        000</span>
+                    <button class="mobile-notes-close" id="mobile-gratitude-close"
+                        style="color: #cda85f; margin: 0;">✕</button>
+                </div>
+                <span style="font-family: 'Inter', sans-serif; font-size: 10px; color: #8c7e63; font-style: italic;">À
+                    noter chaque soir pour clôturer votre journée.</span>
+            </div>
+            <div class="mobile-gratitude-body"
+                style="padding: 20px; background: #f4f1ea; display: flex; flex-direction: column; gap: 15px; overflow-y: auto;">
+                <div>
+                    <div
+                        style="font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; color: #8c7e63; margin-bottom: 8px;">
+                        Note rapide de la journée :</div>
+                    <textarea class="custom-input mobile-gratitude-input" id="mobile-gratitude-note"
+                        placeholder="Moments forts, apprentissages, événements..."
+                        style="width: 100%; border: 1px dashed #cda85f; border-radius: 4px; padding: 10px; font-style: italic; font-size: 12px; min-height: 80px; resize: vertical; background: rgba(205,168,95,0.03);"></textarea>
+                </div>
+                <div>
+                    <div
+                        style="font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; color: #8c7e63; margin-bottom: 8px;">
+                        3 choses pour lesquelles je suis reconnaissant(e) aujourd'hui :</div>
+                    <textarea class="custom-input mobile-gratitude-input" id="mobile-gratitude-1"
+                        placeholder="Ex: Un bon café, un fou rire, un objectif atteint..."
+                        style="width: 100%; border: 1px dashed #cda85f; border-radius: 4px; padding: 10px; font-style: italic; font-size: 12px; min-height: 80px; resize: vertical; background: rgba(205,168,95,0.03);"></textarea>
+                </div>
+                <div>
+                    <div
+                        style="font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; color: #8c7e63; margin-bottom: 8px;">
+                        Qu'est-ce qui aurait pu rendre cette journée meilleure ?</div>
+                    <textarea class="custom-input mobile-gratitude-input" id="mobile-gratitude-2"
+                        placeholder="Ex: Mieux gérer mon temps, prendre une pause..."
+                        style="width: 100%; border: 1px dashed #cda85f; border-radius: 4px; padding: 10px; font-style: italic; font-size: 12px; min-height: 80px; resize: vertical; background: rgba(205,168,95,0.03);"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBILE SETTINGS OVERLAY -->
+    <div class="mobile-notes-overlay" id="mobile-settings-overlay">
+        <div class="mobile-notes-panel" style="max-height: 75vh;">
+            <div class="mobile-notes-header">
+                <span>⚙️ RÉGLAGES</span>
+                <button class="mobile-notes-close" id="mobile-settings-close">✕</button>
+            </div>
+            <div style="padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px;">
+
+                <!-- Font Selector Section -->
+                <div>
+                    <div
+                        style="font-family: 'Cinzel', serif; font-size: 11px; font-weight: 700; color: #8c7e63; letter-spacing: 1px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
+                        <i data-lucide="pen-tool" style="width:14px;height:14px;"></i>
+                        STYLE D'ÉCRITURE
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 6px;" id="mobile-font-options">
+                        <div class="settings-font-option active" data-font="'Caveat', cursive"
+                            style="font-family: 'Caveat', cursive; font-size: 18px;">Stylo Classique</div>
+                        <div class="settings-font-option" data-font="'Indie Flower', cursive"
+                            style="font-family: 'Indie Flower', cursive; font-size: 15px;">Stylo Bille</div>
+                        <div class="settings-font-option" data-font="'Shadows Into Light', cursive"
+                            style="font-family: 'Shadows Into Light', cursive; font-size: 16px;">Plume Fine</div>
+                        <div class="settings-font-option" data-font="'Kalam', cursive"
+                            style="font-family: 'Kalam', cursive; font-size: 15px;">Écriture Douce</div>
+                        <div class="settings-font-option" data-font="'Permanent Marker', cursive"
+                            style="font-family: 'Permanent Marker', cursive; font-size: 12px;">Gros Marqueur</div>
+                    </div>
+                </div>
+
+                <!-- Divider -->
+                <div style="height: 1px; background: #ebe7dd;"></div>
+
+                <!-- Password Settings -->
+                <div>
+                    <div
+                        style="font-family: 'Cinzel', serif; font-size: 11px; font-weight: 700; color: #8c7e63; letter-spacing: 1px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
+                        <i data-lucide="lock" style="width:14px;height:14px;"></i>
+                        VERROUILLER L'AGENDA
+                    </div>
+                    <div id="mobile-password-section" style="display: flex; flex-direction: column; gap: 8px;">
+                        <input type="password" id="mobile-password-old" class="custom-input agenda-password-input"
+                            data-no-save="true" placeholder="Ancien mot de passe..."
+                            style="width: 100%; border: 1px solid #ebe7dd; border-radius: 4px; padding: 10px; font-size: 14px; font-family: 'Inter', sans-serif; display: none;">
+                        <input type="password" id="mobile-password-new" class="custom-input agenda-password-input"
+                            data-no-save="true" placeholder="Nouveau mot de passe..."
+                            style="width: 100%; border: 1px solid #ebe7dd; border-radius: 4px; padding: 10px; font-size: 14px; font-family: 'Inter', sans-serif;">
+                        <button id="mobile-password-save"
+                            style="width: 100%; background: #cda85f; color: white; border: none; padding: 10px; border-radius: 4px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: bold; cursor: pointer;">ENREGISTRER
+                            LE CODE</button>
+                        <div id="mobile-password-msg"
+                            style="font-size: 12px; color: #4CAF50; margin-top: 5px; font-style: italic; display: none;">
+                            Mot de passe enregistré avec succès !</div>
+                        <div style="font-size: 11px; color: #b0a896; font-style: italic;">Sera demandé au démarrage de
+                            l'app. Laissez "Nouveau" vide pour le supprimer.</div>
+                    </div>
+                </div>
+
+                <div style="height: 1px; background: #ebe7dd;"></div>
+
+                <!-- Notification Settings -->
+                <div>
+                    <div
+                        style="font-family: 'Cinzel', serif; font-size: 11px; font-weight: 700; color: #8c7e63; letter-spacing: 1px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
+                        <i data-lucide="bell" style="width:14px;height:14px;"></i> RAPPEL GRATITUDE
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <label
+                            style="font-family: 'Inter', sans-serif; font-size: 13px; color: #4a4a4a; display: flex; align-items: center; gap: 8px;">
+                            <input type="checkbox" id="mobile-notif-enable" class="custom-checkbox"
+                                style="width: 16px; height: 16px;"> Activer le rappel
+                        </label>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span style="font-family: 'Inter', sans-serif; font-size: 13px; color: #4a4a4a;">Heure du
+                                rappel :</span>
+                            <input type="time" id="mobile-notif-time" value="20:00" class="custom-input"
+                                style="border: 1px solid #ebe7dd; border-radius: 4px; padding: 8px; font-size: 13px; outline: none; flex: 1;">
+                        </div>
+                        <div style="font-size: 11px; color: #b0a896; font-style: italic; line-height: 1.4;">Vous
+                            recevrez une notification si une date a été enregistrée aujourd'hui.</div>
+                    </div>
+                </div>
+
+                <div style="height: 1px; background: #ebe7dd;"></div>
+
+                <!-- Data Management Section -->
+                <div>
+                    <div
+                        style="font-family: 'Cinzel', serif; font-size: 11px; font-weight: 700; color: #8c7e63; letter-spacing: 1px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
+                        <i data-lucide="trash-2" style="width:14px;height:14px;"></i>
+                        SUPPRIMER DES DONNÉES
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <button class="settings-delete-btn" data-delete="notes">
+                            <i data-lucide="book-open" style="width:14px;height:14px;"></i>
+                            <span>Supprimer toutes les Notes</span>
+                        </button>
+                        <button class="settings-delete-btn" data-delete="plans">
+                            <i data-lucide="zap" style="width:14px;height:14px;"></i>
+                            <span>Supprimer les Plans d'action</span>
+                        </button>
+                        <button class="settings-delete-btn" data-delete="contacts">
+                            <i data-lucide="users" style="width:14px;height:14px;"></i>
+                            <span>Supprimer les Contacts & RDV</span>
+                        </button>
+                        <button class="settings-delete-btn" data-delete="brouillons">
+                            <i data-lucide="file-text" style="width:14px;height:14px;"></i>
+                            <span>Supprimer les Brouillons</span>
+                        </button>
+                        <button class="settings-delete-btn" data-delete="agenda">
+                            <i data-lucide="calendar" style="width:14px;height:14px;"></i>
+                            <span>Supprimer l'Agenda quotidien</span>
+                        </button>
+                        <button class="settings-delete-btn settings-delete-all" data-delete="all">
+                            <i data-lucide="alert-triangle" style="width:14px;height:14px;"></i>
+                            <span>Tout réinitialiser</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MES GRATITUDES OVERLAY -->
+    <div id="all-gratitudes-overlay"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; backdrop-filter: blur(5px);">
+        <div
+            style="background: #fff; width: 90%; max-width: 600px; height: 80%; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.5);">
+            <div
+                style="background: #cda85f; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;">
+                <div
+                    style="font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; letter-spacing: 1px; display: flex; align-items: center; gap: 8px;">
+                    <i data-lucide="moon" style="width: 18px; height: 18px;"></i> MES GRATITUDES
+                </div>
+                <button id="all-gratitudes-close"
+                    style="background: transparent; border: none; color: white; cursor: pointer;">
+                    <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+                </button>
+            </div>
+            <div id="all-gratitudes-list"
+                style="flex: 1; overflow-y: auto; padding: 20px; background: #faf9f6; display: flex; flex-direction: column; gap: 15px;">
+                <!-- Gratitudes injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- PASSWORD PROMPT OVERLAY (AGENDA LOCK) -->
+    <div id="password-overlay"
+        onclick="setTimeout(function(){ document.getElementById('password-unlock-input').focus(); }, 50);"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999999; background: url('https://www.transparenttextures.com/patterns/black-scales.png'), #1a1a1a; align-items: center; justify-content: center; flex-direction: column; cursor: pointer;">
+        <div style="background: rgba(30, 30, 30, 0.9); border: 2px solid #cda85f; border-radius: 12px; padding: 40px; text-align: center; max-width: 450px; width: 90%; box-shadow: 0 15px 40px rgba(0,0,0,0.8), inset 0 0 20px rgba(205, 168, 95, 0.1); cursor: default;"
+            onclick="event.stopPropagation();">
+            <div style="margin-bottom: 25px; color: #cda85f;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+            </div>
+            <div
+                style="font-family: 'Cinzel', serif; font-size: 22px; font-weight: 700; color: #cda85f; letter-spacing: 4px; margin-bottom: 12px;">
+                AGENDA VERROUILLÉ</div>
+            <div
+                style="font-family: 'Inter', sans-serif; font-size: 13px; color: #b0a896; margin-bottom: 30px; letter-spacing: 1px;">
+                Veuillez saisir votre mot de passe pour accéder à votre journal.</div>
+
+            <input type="password" id="password-unlock-input" data-no-save="true" placeholder="••••••••"
+                style="box-sizing: border-box; width: 100%; border: 1px solid rgba(205, 168, 95, 0.5); border-radius: 6px; padding: 15px; font-size: 20px; font-family: 'Inter', sans-serif; text-align: center; margin-bottom: 20px; background: rgba(0,0,0,0.6); color: #cda85f; outline: none; transition: border-color 0.3s; -webkit-appearance: none; border-radius: 6px;"
+                onfocus="this.style.borderColor='#cda85f'" onblur="this.style.borderColor='rgba(205, 168, 95, 0.5)'">
+
+            <button id="password-unlock-btn"
+                style="background: linear-gradient(135deg, #cda85f 0%, #8c7e63 100%); color: white; border: none; padding: 15px 20px; font-family: 'Cinzel', serif; font-weight: 700; font-size: 15px; border-radius: 6px; cursor: pointer; width: 100%; letter-spacing: 3px; transition: opacity 0.2s; box-shadow: 0 4px 15px rgba(205, 168, 95, 0.3); -webkit-appearance: none;">DÉVERROUILLER</button>
+
+            <div id="password-error-msg"
+                style="color: #ff6b6b; font-family: 'Inter', sans-serif; font-size: 12px; margin-top: 15px; display: none; font-weight: 600;">
+                Mot de passe incorrect, veuillez réessayer.</div>
+        </div>
+    </div>
+
+    <script src="script.js?v=9"></script>
+</body>
+
+</html>
